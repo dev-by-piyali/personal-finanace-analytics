@@ -1,4 +1,4 @@
-# Backend (FastAPI)
+# Backend (FastAPI + Supabase PostgreSQL)
 
 ## Basic Requirements
 
@@ -36,6 +36,7 @@ The requirements file is intentionally limited to the backend's direct runtime d
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_CHAT_MODEL=gemini-2.5-flash
+DATABASE_URL=postgresql://postgres.your-project-ref:your-password@aws-0-region.pooler.supabase.com:6543/postgres?sslmode=require
 CORS_ORIGINS=*
 ```
 
@@ -53,5 +54,7 @@ http://localhost:8000
 
 ## Notes
 
-- SQLite database file (`finance.db`) is auto-created on first run.
+- `DATABASE_URL` is required and must point to your Supabase PostgreSQL database.
+- Use the connection string from Supabase project settings and keep `sslmode=require`.
+- Schema is auto-created on first backend startup.
 - Demo data is auto-seeded when the database is empty.

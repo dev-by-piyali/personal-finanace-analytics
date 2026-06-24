@@ -42,4 +42,5 @@ npm run preview
 ## Notes
 
 - Backend should be running at `http://localhost:8000`.
+- Backend should be configured with a valid Supabase PostgreSQL `DATABASE_URL`.
 - API base URL is read from `VITE_BACKEND_URL`.

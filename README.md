@@ -1,6 +1,6 @@
-# My Vault – Smart Personal Finance Analytics
+# Smart Personal Finance Analytics
 
-My Vault – Smart Personal Finance Analytics is a full-stack web application for tracking personal finances, understanding spending behavior, and getting data-driven guidance.
+Smart Personal Finance Analytics is a full-stack web application for tracking personal finances, understanding spending behavior, and getting data-driven guidance.
 
 ## Application Overview
 
@@ -15,7 +15,7 @@ The platform is designed as a practical daily finance workspace. It helps users:
 The app has two deployable parts:
 
 - Frontend (Vue 3 + Vite): user interface for dashboard, transactions, and AI chat.
-- Backend (FastAPI + SQLite): APIs for transaction management, dashboard analytics, ML prediction, and streaming AI responses.
+- Backend (FastAPI + Supabase PostgreSQL): APIs for transaction management, dashboard analytics, ML prediction, and streaming AI responses.
 
 ## Core Capabilities
 
@@ -61,7 +61,7 @@ The app has two deployable parts:
 ### Backend Layer
 
 - FastAPI application exposing REST and streaming endpoints
-- SQLite persistence with asynchronous database access
+- Supabase PostgreSQL persistence with asynchronous database access
 - Startup bootstrap that creates schema and seeds demo data
 - In-memory short chat session context keyed by session id
 
@@ -102,9 +102,10 @@ Representative endpoints:
 
 ## Persistence Behavior
 
-- Database file is created automatically on first backend startup
+- Backend connects to a Supabase PostgreSQL instance through `DATABASE_URL`
 - Transactions table stores core fields and UTC creation timestamp
 - Initial seed data covers six months to populate charts and metrics
+- Schema is auto-created on first backend startup if it does not exist
 
 ## Security and Configuration Notes
 
@@ -116,13 +117,13 @@ Representative endpoints:
 
 1. User interacts with the frontend on port 3000.
 2. Frontend calls backend APIs on port 8000.
-3. Backend reads/writes SQLite transaction data.
+3. Backend reads/writes transaction data in Supabase PostgreSQL.
 4. Backend computes analytics and predictions, then returns responses to the UI.
 
 ## Repository Layout
 
 - frontend: Vue application, UI components, chart views, and API client
-- backend: FastAPI server, analytics logic, AI streaming route, and SQLite bootstrap
+- backend: FastAPI server, analytics logic, AI streaming route, and Supabase PostgreSQL bootstrap
 
 ## Run and Setup Guides
 
