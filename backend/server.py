@@ -359,6 +359,13 @@ async def predict_next_month():
     model = LinearRegression().fit(X, y)
     pred = float(model.predict([[len(months)]])[0])
     pred = max(pred, 0.0)
+    latest_actual = float(y[-1])
+    if pred > latest_actual:
+        trend = "increasing"
+    elif pred < latest_actual:
+        trend = "decreasing"
+    else:
+        trend = "stable"
     # Next month label
     last = months[-1]
     yy, mm = int(last[:4]), int(last[5:7])
@@ -369,7 +376,7 @@ async def predict_next_month():
         "prediction": round(pred, 2),
         "next_month": f"{yy:04d}-{mm:02d}",
         "method": "linear_regression",
-        "trend": "increasing" if model.coef_[0] > 0 else "decreasing",
+        "trend": trend,
         "history": [{"month": m, "amount": round(monthly[m], 2)} for m in months],
     }
 

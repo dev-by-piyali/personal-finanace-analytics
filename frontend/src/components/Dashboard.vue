@@ -215,7 +215,9 @@ const trendForecast = computed(() => {
             :class="
               prediction.trend === 'increasing'
                 ? 'badge-negative'
-                : 'badge-positive'
+                : prediction.trend === 'decreasing'
+                ? 'badge-positive'
+                : 'badge-neutral'
             "
           >
             {{ prediction.trend }}
