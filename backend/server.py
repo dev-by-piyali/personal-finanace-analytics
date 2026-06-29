@@ -253,7 +253,7 @@ async def list_transactions(
     if category:
         q += " AND category = ?"; params.append(category)
     if search:
-        q += " AND (description LIKE ? OR category LIKE ?)"
+        q += " AND (description ILIKE ? OR category ILIKE ?)"
         params += [f"%{search}%", f"%{search}%"]
     if month:
         q += " AND substr(transaction_date, 1, 7) = ?"
